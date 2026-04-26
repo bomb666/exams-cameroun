@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exams — Banque d'Épreuves Cameroun</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00C896;
+    --green-dark: #00A07A;
+    --navy: #0A1628;
+    --navy-mid: #112240;
+    --navy-light: #1E3A5F;
+    --gold: #F5B800;
+    --white: #FFFFFF;
+    --gray: #8892A4;
+    --card-bg: rgba(255,255,255,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background: rgba(10, 22, 40, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,200,150,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo span { color: var(--green); }
+
+  .nav-badge {
+    background: rgba(0,200,150,0.15);
+    border: 1px solid rgba(0,200,150,0.3);
+    color: var(--green);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 48px 80px;
+    overflow: hidden;
+  }
+
+  /* Orb background */
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,200,150,0.12) 0%, transparent 70%);
+    top: -100px; right: -200px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,184,0,0.1);
+    border: 1px solid rgba(245,184,0,0.25);
+    color: var(--gold);
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--green);
+    position: relative;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green);
+    color: var(--navy);
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--green-dark);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.2);
+    font-weight: 500;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* ── PHONE MOCKUP ── */
+  .phone-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .phone {
+    width: 260px;
+    height: 520px;
+    background: var(--navy-mid);
+    border-radius: 36px;
+    border: 2px solid rgba(0,200,150,0.3);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.5), 0 0 60px rgba(0,200,150,0.1);
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .phone-notch {
+    position: absolute;
+    top: 12px; left: 50%;
+    transform: translateX(-50%);
+    width: 80px; height: 20px;
+    background: var(--navy);
+    border-radius: 10px;
+    z-index: 2;
+  }
+
+  .phone-screen {
+    padding: 48px 16px 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .phone-header {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .phone-card {
+    background: rgba(0,200,150,0.08);
+    border: 1px solid rgba(0,200,150,0.2);
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .phone-card-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 4px;
+  }
+
+  .phone-card-sub {
+    font-size: 9px;
+    color: var(--gray);
+  }
+
+  .phone-badge {
+    display: inline-block;
+    background: rgba(245,184,0,0.15);
+    color: var(--gold);
+    font-size: 8px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-top: 4px;
+  }
+
+  .phone-bar {
+    height: 4px;
+    background: rgba(0,200,150,0.15);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .phone-bar-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 2px;
+    width: 65%;
+  }
+
+  /* Glow orb behind phone */
+  .phone-wrap::before {
+    content: '';
+    position: absolute;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(0,200,150,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+  }
+
+  /* ── STATS ── */
+  .stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .stat-item { text-align: left; }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-number span { color: var(--green); }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  /* ── FEATURES ── */
+  .section {
+    padding: 100px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--gray);
+    max-width: 500px;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 60px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .feature-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .feature-card:hover {
+    border-color: rgba(0,200,150,0.2);
+    transform: translateY(-4px);
+    background: rgba(0,200,150,0.04);
+  }
+
+  .feature-card:hover::before { opacity: 1; }
+
+  .feature-icon {
+    width: 48px; height: 48px;
+    background: rgba(0,200,150,0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .feature-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .feature-desc {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── LEVELS ── */
+  .levels-section {
+    background: var(--navy-mid);
+    padding: 100px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .levels-section::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,200,150,0.06) 0%, transparent 70%);
+    bottom: -100px; left: -100px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .levels-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .levels-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 60px;
+  }
+
+  .level-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .level-card:hover {
+    border-color: rgba(0,200,150,0.3);
+    background: rgba(0,200,150,0.05);
+  }
+
+  .level-emoji { font-size: 28px; margin-bottom: 12px; }
+
+  .level-name {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .level-desc {
+    font-size: 12px;
+    color: var(--gray);
+    font-weight: 300;
+  }
+
+  /* ── PAYMENT ── */
+  .payment-section {
+    padding: 100px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .payment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .payment-operators {
+    display: flex;
+    gap: 20px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .operator-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 14px 20px;
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .operator-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+
+  .operator-dot.orange { background: #FF6B00; }
+  .operator-dot.mtn    { background: #FFCC00; }
+
+  .operator-name {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .operator-sub {
+    font-size: 11px;
+    color: var(--gray);
+  }
+
+  .pricing-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pricing-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+  }
+
+  .pricing-card:hover {
+    border-color: rgba(0,200,150,0.2);
+  }
+
+  .pricing-card.featured {
+    background: rgba(0,200,150,0.08);
+    border-color: rgba(0,200,150,0.3);
+  }
+
+  .pricing-label {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .pricing-sub {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 3px;
+  }
+
+  .pricing-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--green);
+  }
+
+  .pricing-amount span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--gray);
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 60px 48px 40px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand .nav-logo { font-size: 26px; }
+
+  .footer-tagline {
+    font-size: 13px;
+    color: var(--gray);
+    margin-top: 8px;
+    font-weight: 300;
+    max-width: 260px;
+    line-height: 1.6;
+  }
+
+  .footer-col h4 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 16px;
+  }
+
+  .footer-col p, .footer-col a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+    text-decoration: none;
+    display: block;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--green); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-bottom p {
+    font-size: 12px;
+    color: var(--gray);
+    font-weight: 300;
+  }
+
+  .footer-bottom span { color: var(--green); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.6s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-tag         { animation-delay: 0.1s; }
+  h1                { animation-delay: 0.2s; }
+  .hero-sub         { animation-delay: 0.3s; }
+  .hero-cta         { animation-delay: 0.4s; }
+  .stats            { animation-delay: 0.5s; }
+
+  .phone-wrap { animation: fadeUp 0.8s 0.3s ease forwards; opacity: 0; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .phone-wrap { display: none; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .levels-grid { grid-template-columns: repeat(2, 1fr); }
+    .payment-grid { grid-template-columns: 1fr; }
+    .section { padding: 60px 24px; }
+    .levels-section { padding: 60px 24px; }
+    .payment-section { padding: 60px 24px; }
+    footer { padding: 40px 24px 30px; }
+  }
+
+  @media (max-width: 600px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .levels-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Exams<span>.</span>cm</div>
+  <div class="nav-badge">📱 Android App</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-tag">Banque d'épreuves officielle</div>
+      <h1>Réussir vos examens au <em>Cameroun</em></h1>
+      <p class="hero-sub">
+        Accédez à des milliers d'épreuves officielles et corrigés pour le BEPC, le Probatoire et le Baccalauréat. De la 6ème à la Terminale, général et technique.
+      </p>
+      <div class="hero-cta">
+        <a href="#features" class="btn-primary">
+          <span>Découvrir l'app</span>
+          <span>→</span>
+        </a>
+        <a href="#payment" class="btn-secondary">
+          <span>Voir les tarifs</span>
+        </a>
+      </div>
+      <div class="stats">
+        <div class="stat-item">
+          <div class="stat-number">14<span>+</span></div>
+          <div class="stat-label">Niveaux couverts</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">50<span>+</span></div>
+          <div class="stat-label">Filières disponibles</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100<span>%</span></div>
+          <div class="stat-label">Mobile Money</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHONE MOCKUP -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-header">Banque d'Épreuves</div>
+
+          <div class="phone-card">
+            <div class="phone-card-title">📚 Mathématiques</div>
+            <div class="phone-card-sub">Terminale D · BAC 2023</div>
+            <div class="phone-badge">⭐ Corrigé disponible</div>
+            <div class="phone-bar"><div class="phone-bar-fill"></div></div>
+          </div>
+
+          <div class="phone-card">
+            <div class="phone-card-title">⚗️ Physique-Chimie</div>
+            <div class="phone-card-sub">Première C · Probatoire 2022</div>
+            <div class="phone-badge">📄 Épreuve + Corrigé</div>
+            <div class="phone-bar"><div class="phone-bar-fill" style="width:80%"></div></div>
+          </div>
+
+          <div class="phone-card">
+            <div class="phone-card-title">🌿 SVT</div>
+            <div class="phone-card-sub">3ème · BEPC 2023</div>
+            <div class="phone-badge">✅ Gratuit</div>
+            <div class="phone-bar"><div class="phone-bar-fill" style="width:45%"></div></div>
+          </div>
+
+          <div class="phone-card" style="background:rgba(0,200,150,0.12);border-color:rgba(0,200,150,0.3)">
+            <div class="phone-card-title" style="color:#fff">👥 Groupe Premium</div>
+            <div class="phone-card-sub">Svteehb Probatoire · 0/13 membres</div>
+            <div class="phone-badge" style="background:rgba(0,200,150,0.2);color:#00C896">1 000 FCFA / mois</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-tag">Fonctionnalités</div>
+  <h2 class="section-title">Tout ce qu'il vous faut<br>pour exceller</h2>
+  <p class="section-sub">Une plateforme complète conçue spécifiquement pour le système éducatif camerounais.</p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📖</div>
+      <div class="feature-title">Épreuves officielles</div>
+      <div class="feature-desc">Des épreuves authentiques des sessions officielles BEPC, Probatoire et Baccalauréat. Classées par année, session et matière.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">✅</div>
+      <div class="feature-title">Corrigés détaillés</div>
+      <div class="feature-desc">Chaque épreuve est accompagnée d'un corrigé complet et détaillé pour faciliter l'apprentissage autonome.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⭐</div>
+      <div class="feature-title">Groupes Premium</div>
+      <div class="feature-desc">Rejoignez des groupes d'étude avec des encadreurs qualifiés. Posez vos questions et progressez ensemble.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔍</div>
+      <div class="feature-title">Recherche avancée</div>
+      <div class="feature-desc">Filtrez par niveau, filière, matière et année. Trouvez exactement l'épreuve dont vous avez besoin en quelques secondes.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <div class="feature-title">100% Mobile</div>
+      <div class="feature-desc">Application native Android optimisée pour une expérience fluide, même avec une connexion internet limitée.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💰</div>
+      <div class="feature-title">Paiement Mobile Money</div>
+      <div class="feature-desc">Payez directement via Orange Money ou MTN Mobile Money. Simple, rapide et sécurisé pour tous les Camerounais.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LEVELS -->
+<section class="levels-section">
+  <div class="levels-inner">
+    <div class="section-tag">Niveaux couverts</div>
+    <h2 class="section-title">De la 6ème à la Terminale</h2>
+    <p class="section-sub">Enseignement général et technique — toutes filières incluses.</p>
+
+    <div class="levels-grid">
+      <div class="level-card">
+        <div class="level-emoji">🏫</div>
+        <div class="level-name">1er Cycle</div>
+        <div class="level-desc">6ème, 5ème, 4ème, 3ème → BEPC</div>
+      </div>
+      <div class="level-card">
+        <div class="level-emoji">📗</div>
+        <div class="level-name">Seconde</div>
+        <div class="level-desc">Général & Technique — toutes séries</div>
+      </div>
+      <div class="level-card">
+        <div class="level-emoji">🎯</div>
+        <div class="level-name">Première</div>
+        <div class="level-desc">A, C, D, SES, TI → Probatoire</div>
+      </div>
+      <div class="level-card">
+        <div class="level-emoji">🏆</div>
+        <div class="level-name">Terminale</div>
+        <div class="level-desc">Toutes séries → Baccalauréat / BT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section class="payment-section" id="payment">
+  <div class="payment-grid">
+    <div>
+      <div class="section-tag">Tarification</div>
+      <h2 class="section-title">Simple et accessible<br>à tous</h2>
+      <p class="section-sub">Accès gratuit aux épreuves de base. Débloquez le contenu premium avec Mobile Money.</p>
+
+      <div class="payment-operators">
+        <div class="operator-badge">
+          <div class="operator-dot orange"></div>
+          <div>
+            <div class="operator-name">Orange Money</div>
+            <div class="operator-sub">69x / 65x</div>
+          </div>
+        </div>
+        <div class="operator-badge">
+          <div class="operator-dot mtn"></div>
+          <div>
+            <div class="operator-name">MTN MoMo</div>
+            <div class="operator-sub">67x / 68x</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <div>
+          <div class="pricing-label">Épreuves de base</div>
+          <div class="pricing-sub">Accès illimité aux épreuves gratuites</div>
+        </div>
+        <div class="pricing-amount">Gratuit</div>
+      </div>
+      <div class="pricing-card featured">
+        <div>
+          <div class="pricing-label">Épreuve premium</div>
+          <div class="pricing-sub">Accès permanent à une épreuve</div>
+        </div>
+        <div class="pricing-amount">Variable <span>FCFA</span></div>
+      </div>
+      <div class="pricing-card">
+        <div>
+          <div class="pricing-label">Groupe d'étude</div>
+          <div class="pricing-sub">Adhésion à un groupe premium</div>
+        </div>
+        <div class="pricing-amount">1 000 <span>FCFA</span></div>
+      </div>
+      <div class="pricing-card">
+        <div>
+          <div class="pricing-label">Créer un groupe</div>
+          <div class="pricing-sub">Devenez administrateur d'un groupe</div>
+        </div>
+        <div class="pricing-amount">3 000 <span>FCFA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo">Exams<span style="color:var(--green)">.</span>cm</div>
+      <p class="footer-tagline">La référence des épreuves scolaires officielles au Cameroun. Développé à Douala.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Application</h4>
+      <a href="#">Télécharger (Android)</a>
+      <a href="#">Fonctionnalités</a>
+      <a href="#">Tarification</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Niveaux</h4>
+      <p>BEPC — 3ème</p>
+      <p>Probatoire — 1ère</p>
+      <p>Baccalauréat — Terminale</p>
+      <p>Enseignement Technique</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Douala, Cameroun</p>
+      <a href="mailto:contact@exams-cameroun.com">contact@exams-cameroun.com</a>
+      <p style="margin-top:8px;font-size:11px;color:rgba(255,255,255,0.3)">Paiements sécurisés via NotchPay</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Exams.cm — Tous droits réservés</p>
+    <p>Développé par <span>Yann CFA</span> · Douala, Cameroun</p>
+  </div>
+</footer>
+
+</body>
+</html>
